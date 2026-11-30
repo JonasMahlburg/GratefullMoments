@@ -33,7 +33,7 @@ class DataContainer {
             try badgeManager.loadBadgesIfNeeded()
 
             if includingSampleMoments {
-                loadingSampleMoments()
+                try loadingSampleMoments()
             }
             try context.save()
         } catch {
@@ -41,9 +41,10 @@ class DataContainer {
         }
     }
 
-    private func loadingSampleMoments() {
+    private func loadingSampleMoments() throws {
         for moment in Moment.sampleData {
             context.insert(moment)
+            try badgeManager.unlockBadges(newMoment: moment)
         }
     }
 }

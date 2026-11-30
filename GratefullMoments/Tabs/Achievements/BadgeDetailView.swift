@@ -21,6 +21,11 @@ struct BadgeDetailView: View {
             Text(badge.details.congratulatoryMessage)
                 .font(.body)
             Spacer()
+
+            if let timestamp = badge.timestamp {
+                Text(timestamp, style: .date)
+                    .font(.caption2.bold())
+            }
         }
         .padding()
         .frame(width: 320, height: 410)
