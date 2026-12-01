@@ -25,15 +25,24 @@ struct AchievementsView: View {
     }
 
     private var contentStack: some View {
-        VStack {
+        VStack(alignment: .leading) {
             header("Your Badges")
-            ForEach(sortedUnlockedBadges) { badge in
-                Text(badge.details.title)
+            if !unlockedBadges.isEmpty {
+                ScrollView(.horizontal) {
+                    HStack {
+                        ForEach(sortedUnlockedBadges) { badge in
+                            UnlockedBadgeView(badge: badge)
+                        }
+                    }
+                }
+                .scrollClipDisabled()
+                .scrollIndicators(.hidden)
             }
-
-            header("Locked Badges")
-            ForEach(sortedLockedBadges) { badge in
-                Text(badge.details.title)
+            if !lockedBadges.isEmpty {
+                header("Locked Badges")
+                ForEach(sortedLockedBadges) { badge in
+                    LockedBadgeView(badge: badge)
+                }
             }
         }
         .padding()
