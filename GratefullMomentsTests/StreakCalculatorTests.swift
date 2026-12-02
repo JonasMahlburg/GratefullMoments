@@ -14,17 +14,36 @@ struct StreakCalculatorTests {
     let streakCalculator = StreakCalculator()
     let now = Date.now
 
-    @Test func testCalculations() {
-        let days = [-2, -1]
-        let expectedStreak = 2
+    struct Input {
+        let expectedStreak: Int
+        let days: [Int]
+    }
 
-        let moments = days.map {
+    @Test("Streak calculations", arguments: [
+        Input(expectedStreak: 0, days: []),
+
+        Input(expectedStreak: 1, days: [0]),
+        Input(expectedStreak: 1, days: [-1]),
+        Input(expectedStreak: 0, days: [-2]),
+
+        Input(expectedStreak: 1, days: [0, 0]),
+        Input(expectedStreak: 1, days: [-1, -1]),
+        Input(expectedStreak: 0, days: [-2, -2]),
+
+        Input(expectedStreak: 3, days: [-2, -1, 0]),
+        Input(expectedStreak: 2, days: [-3, -1, 0]),
+        Input(expectedStreak: 3, days: [-3, -2, -1]),
+        Input(expectedStreak: 2, days: [-4, -2, -1])
+    ])
+
+    func testCalculations(input: Input) {
+        let moments = input.days.map {
             let date = Calendar.current.date(byAdding: .day, value: $0, to: .now)!
             return Moment(title: "", note: "", timestamp: date)
         }
 
         let streak = streakCalculator.calculateStreak(for: moments)
-        #expect(streak == expectedStreak)
+        #expect(streak == input.expectedStreak, "\(input.days)")
     }
 
 }
