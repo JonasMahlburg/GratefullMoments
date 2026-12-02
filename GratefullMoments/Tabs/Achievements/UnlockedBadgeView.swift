@@ -20,10 +20,13 @@ struct UnlockedBadgeView: View {
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 70, height: 70)
                     .frame(maxWidth: .infinity, alignment: .center)
+
                 Text(badge.details.title)
                     .font(.headline.bold())
+
                 Text(badge.details.requirements)
                     .font(.caption2.bold())
+
                 Spacer()
 
                 if let timestamp = badge.timestamp {
@@ -32,7 +35,9 @@ struct UnlockedBadgeView: View {
                 }
             }
             .padding()
-            .frame(width: 210, height: 225)
+            .frame(width: 210)
+            .frame(minHeight: 225)
+            .fixedSize()
             .multilineTextAlignment(.leading)
             .foregroundStyle(.white)
             .background(badge.details.color.opacity(0.8))

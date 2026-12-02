@@ -80,3 +80,10 @@ struct MomentDetailView: View {
             .sampleDataContainer()
     }
 }
+
+#Preview("Long note") {
+    NavigationStack {
+        MomentDetailView(moment: .longSampleText)
+            .sampleDataContainer()
+    }
+}

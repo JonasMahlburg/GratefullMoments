@@ -25,6 +25,7 @@ struct AchievementsView: View {
             }
             .navigationTitle("Achievments")
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
     private var contentStack: some View {
